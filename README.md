@@ -6,6 +6,12 @@ See how much of your Claude plan you've used, right in the Claude Code status li
 Opus │ my-project │ ctx ▃ 36% │ 5h ▅ 52% 4h 7d ▃ 35% │ 🚶 steady
 ```
 
+On Claude Ultra with a verified account there's no 5-hour limit, so you only see the weekly one:
+
+```
+Opus │ my-project │ ctx ▃ 36% │ 7d ▃ 35% │ 🚶 steady
+```
+
 ## How to read it
 
 | Part | What it means |
@@ -13,7 +19,7 @@ Opus │ my-project │ ctx ▃ 36% │ 5h ▅ 52% 4h 7d ▃ 35% │ 🚶 steady
 | `Opus` | The model you're using |
 | `my-project` | The folder you're working in |
 | `ctx ▃ 36%` | How full this conversation is. When it's full, Claude Code summarises older messages to make room. |
-| `5h ▅ 52% 4h` | How much of your 5-hour limit you've used, and how long until it resets. Hidden if your plan has no 5-hour limit. |
+| `5h ▅ 52% 4h` | How much of your 5-hour limit you've used, and how long until it resets. Hidden if your account has no 5-hour limit. |
 | `7d ▃ 35%` | How much of your weekly limit you've used |
 | `🚶 steady` | How fast you're using your weekly limit |
 
@@ -42,7 +48,7 @@ npx claude-limits-statusline
 
 It appears the next time Claude Code refreshes its status line, and refreshes itself every 30 seconds after that. Your current status line is saved, and uninstalling puts it back. To update, run the same command again; the status line tells you when a new version is out.
 
-Using an API key instead of a plan? You'll only see the context bar, because Claude Code shares usage limits only for Pro and Max plans.
+Using an API key instead of a plan? You'll only see the context bar, because Claude Code shares usage limits only for Pro, Max and Ultra plans.
 
 ## See it outside Claude Code (optional)
 
