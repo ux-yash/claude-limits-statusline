@@ -49,6 +49,12 @@ test('merge keeps the newest reading', () => {
   assert.deepStrictEqual(merge(null, { five_hour: { used_percentage: 90, resets_at: at(-1) } }, sec), { five_hour: { used_percentage: 0 } });
 });
 
+test('a plan without a 5-hour limit drops the cached 5-hour reading', () => {
+  const week = { used_percentage: 10, resets_at: at(5000) };
+  assert.deepStrictEqual(merge({ seven_day: week }, { ...five(2, 200), seven_day: week }, now / 1000), { seven_day: week });
+  assert.ok(merge(null, { ...five(2, 200), seven_day: week }, now / 1000).five_hour); // no reading yet: keep it
+});
+
 test('a session with no reading yet shows the last one, dimmed', () => {
   const dir = tmp();
   const session = { model: { display_name: 'Opus' }, workspace: { current_dir: '/x/proj' } };

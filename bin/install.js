@@ -73,6 +73,6 @@ save();
 
 console.log(installed ? `Updated claude-limits-statusline to ${version}.` : `Installed claude-limits-statusline ${version}.`);
 if (!installed && current) console.log(`It replaces your previous status line, which --uninstall puts back: ${current}`);
-console.log('It shows up on the next status line refresh. Usage appears for Pro/Max plans after the first reply in a session.');
+console.log('It shows up on the next status line refresh. Usage appears for Pro, Max and Ultra plans after the first reply in a session.');
 console.log(`\nTo see usage in your zsh prompt too, add this line to ~/.zshrc:\n  [ -f "${zsh}" ] && source "${zsh}"`);
 console.log(`Or in tmux, add this line to ~/.tmux.conf:\n  set -ga status-right ' #(${run} --print tmux)'`);

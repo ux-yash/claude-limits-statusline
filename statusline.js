@@ -102,6 +102,8 @@ function freshest(a, b) {
 function merge(live, cached, nowSec) {
   const out = {};
   for (const { key } of WINDOWS) {
+    // Ultra has no 5-hour limit: a live reading with only the weekly one means the cached 5-hour one is gone
+    if (key === 'five_hour' && live?.seven_day && !live.five_hour) continue;
     let w = freshest(live && live[key], cached && cached[key]);
     if (w && w.resets_at && w.resets_at <= nowSec) w = { used_percentage: 0 }; // that window has reset
     if (w) out[key] = w;

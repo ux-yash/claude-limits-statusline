@@ -13,7 +13,7 @@ Opus │ my-project │ ctx ▃ 36% │ 5h ▅ 52% 4h 7d ▃ 35% │ 🚶 steady
 | `Opus` | The model you're using |
 | `my-project` | The folder you're working in |
 | `ctx ▃ 36%` | How full this conversation is. When it's full, Claude Code summarises older messages to make room. |
-| `5h ▅ 52% 4h` | How much of your 5-hour limit you've used, and how long until it resets |
+| `5h ▅ 52% 4h` | How much of your 5-hour limit you've used, and how long until it resets. Hidden if your plan has no 5-hour limit. |
 | `7d ▃ 35%` | How much of your weekly limit you've used |
 | `🚶 steady` | How fast you're using your weekly limit |
 
@@ -34,7 +34,7 @@ It also:
 
 ## Install
 
-You need Node.js 18 or later and a Claude Pro or Max plan.
+You need Node.js 18 or later and a Claude Pro, Max or Ultra plan.
 
 ```
 npx claude-limits-statusline
